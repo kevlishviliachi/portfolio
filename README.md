@@ -2,7 +2,7 @@
 
 Personal portfolio website — plain HTML, CSS and JavaScript, no build step.
 
-Live: https://portfolio-nu-ecru-23.vercel.app
+Live: https://achi-kevlishvili.vercel.app
 
 ## Files
 - `index.html` — content (name, projects, skills, contact)

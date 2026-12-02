@@ -1,25 +1,44 @@
 // Current year in footer
 document.getElementById("year").textContent = new Date().getFullYear();
 
-// Dark / light theme (saved in the browser)
-const root = document.documentElement;
-const saved = localStorage.getItem("theme");
-if (saved) root.dataset.theme = saved;
-else if (matchMedia("(prefers-color-scheme: light)").matches) root.dataset.theme = "light";
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-document.getElementById("theme").addEventListener("click", () => {
-  const next = root.dataset.theme === "light" ? "dark" : "light";
-  root.dataset.theme = next;
-  localStorage.setItem("theme", next);
-});
+// Text "decode" effect: random characters resolve into the real text
+const CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/<>%#*+=-_:;?!$@~";
+function scramble(el) {
+  // collect text nodes so <br> line breaks are kept
+  const nodes = [];
+  const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  while (walk.nextNode()) nodes.push({ node: walk.currentNode, text: walk.currentNode.textContent });
+  const duration = 900;
+  const start = performance.now();
+  function frame(now) {
+    const p = Math.min((now - start) / duration, 1);
+    nodes.forEach(({ node, text }) => {
+      const fixed = Math.floor(text.length * p);
+      let out = text.slice(0, fixed);
+      for (let i = fixed; i < text.length; i++) {
+        out += /\s/.test(text[i]) ? text[i] : CHARS[(Math.random() * CHARS.length) | 0];
+      }
+      node.textContent = out;
+    });
+    if (p < 1) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
 
-// Reveal sections on scroll
+// Reveal on scroll
 const io = new IntersectionObserver((entries) => {
   entries.forEach((e) => {
-    if (e.isIntersecting) {
-      e.target.classList.add("visible");
-      io.unobserve(e.target);
-    }
+    if (!e.isIntersecting) return;
+    if (e.target.classList.contains("scramble")) scramble(e.target);
+    else e.target.classList.add("visible");
+    io.unobserve(e.target);
   });
-}, { threshold: 0.15 });
-document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+}, { threshold: 0.2 });
+
+if (reduceMotion) {
+  document.querySelectorAll(".reveal").forEach((el) => el.classList.add("visible"));
+} else {
+  document.querySelectorAll(".reveal, .scramble").forEach((el) => io.observe(el));
+}

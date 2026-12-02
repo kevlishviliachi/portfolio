@@ -3,84 +3,96 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Your Name — Portfolio</title>
-  <meta name="description" content="Personal portfolio: projects, skills and contact.">
+  <title>Achi — Product Designer</title>
+  <meta name="description" content="Achi — Product Designer. Selected work, about and contact.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=Instrument+Serif&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="nav">
-    <a href="#top" class="logo">YN<span>.</span></a>
-    <nav>
-      <a href="#about">About</a>
-      <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
-      <a href="#contact">Contact</a>
+  <header class="header">
+    <span class="glyph" aria-hidden="true">⁂</span>
+    <a href="#top" class="mono name">ACHI</a>
+    <nav class="mono">
+      <a href="#work">WORK</a>
+      <a href="#about">ABOUT</a>
+      <a href="#contact">CONTACT</a>
     </nav>
-    <button id="theme" aria-label="Toggle theme">◐</button>
   </header>
 
   <main id="top">
     <section class="hero">
-      <p class="eyebrow">Hi, I'm</p>
-      <h1>Your Name</h1>
-      <p class="lead">A web developer who builds fast, beautiful and easy-to-use websites.</p>
-      <div class="cta">
-        <a href="#projects" class="btn primary">View projects</a>
-        <a href="#contact" class="btn">Get in touch</a>
-      </div>
+      <span class="pill mono">PRODUCT DESIGNER</span>
+      <h1>Product designer crafting clear, useful and beautiful digital products</h1>
+      <p class="mono muted scramble">PRODUCT DESIGN, UX/UI, DESIGN SYSTEMS,<br>PROTOTYPING, RESEARCH</p>
     </section>
 
-    <section id="about" class="reveal">
-      <h2>About me</h2>
-      <p>Write 2–3 sentences about yourself here: what you do, what interests you and what you're working on right now.</p>
+    <div class="rule mono muted">
+      <span>SCROLL ↓</span>
+      <span class="glyph" aria-hidden="true">⁂</span>
+      <span>2026</span>
+    </div>
+
+    <section id="work" class="works">
+      <article class="work">
+        <div class="media reveal"><div class="ph ph-1"><span class="mono">01</span></div></div>
+        <div class="info">
+          <h2 class="title">Project One</h2>
+          <p class="mono scramble">PRODUCT DESIGNER<br>2025 – 2026</p>
+          <p class="mono muted scramble">CONVERSION +00%<br>KEY RESULT GOES HERE<br>SHORT IMPACT NOTE</p>
+        </div>
+      </article>
+
+      <article class="work flip">
+        <div class="media reveal"><div class="ph ph-2"><span class="mono">02</span></div></div>
+        <div class="info">
+          <h2 class="title">Project Two</h2>
+          <p class="mono scramble">UX/UI DESIGNER<br>2024 – 2025</p>
+          <p class="mono muted scramble">RETENTION +00%<br>KEY RESULT GOES HERE</p>
+        </div>
+      </article>
+
+      <article class="work">
+        <div class="media reveal"><div class="ph ph-3"><span class="mono">03</span></div></div>
+        <div class="info">
+          <h2 class="title">Project Three</h2>
+          <p class="mono scramble">PRODUCT DESIGNER<br>2023 – 2024</p>
+          <p class="mono muted scramble">DESIGN SYSTEM<br>00+ COMPONENTS</p>
+        </div>
+      </article>
+
+      <article class="work flip">
+        <div class="media reveal"><div class="ph ph-4"><span class="mono">04</span></div></div>
+        <div class="info">
+          <h2 class="title">Project Four</h2>
+          <p class="mono scramble">PRODUCT DESIGNER<br>2022 – 2023</p>
+          <p class="mono muted scramble">MOBILE APP<br>KEY RESULT GOES HERE</p>
+        </div>
+      </article>
     </section>
 
-    <section id="projects" class="reveal">
-      <h2>Projects</h2>
-      <div class="grid">
-        <article class="card">
-          <h3>Project 1</h3>
-          <p>Short description: what problem it solves and what you used.</p>
-          <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
-          <div class="links"><a href="#">Live ↗</a><a href="#">Code ↗</a></div>
-        </article>
-        <article class="card">
-          <h3>Project 2</h3>
-          <p>Short description: what problem it solves and what you used.</p>
-          <ul class="tags"><li>React</li><li>API</li></ul>
-          <div class="links"><a href="#">Live ↗</a><a href="#">Code ↗</a></div>
-        </article>
-        <article class="card">
-          <h3>Project 3</h3>
-          <p>Short description: what problem it solves and what you used.</p>
-          <ul class="tags"><li>Python</li></ul>
-          <div class="links"><a href="#">Code ↗</a></div>
-        </article>
-      </div>
+    <section id="about" class="about">
+      <p class="mono muted label">⁂ ABOUT</p>
+      <p class="lead">I'm Achi, a product designer. I turn complex problems into simple, thoughtful interfaces — from early research to polished, shipped product.</p>
     </section>
 
-    <section id="skills" class="reveal">
-      <h2>Skills</h2>
-      <ul class="skills">
-        <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Git</li><li>GitHub</li><li>Figma</li>
-      </ul>
-    </section>
-
-    <section id="contact" class="reveal">
-      <h2>Contact</h2>
-      <p>Have an idea or an opportunity? Let's talk.</p>
-      <div class="cta">
-        <a href="mailto:you@example.com" class="btn primary">Email</a>
-        <a href="https://github.com/kevlishviliachi" class="btn" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://linkedin.com/in/your-username" class="btn" target="_blank" rel="noopener">LinkedIn</a>
+    <section id="contact" class="contact">
+      <p class="mono muted label">⁂ CONTACT</p>
+      <div class="links mono">
+        <a href="mailto:you@example.com">EMAIL ↗</a>
+        <a href="https://github.com/kevlishviliachi" target="_blank" rel="noopener">GITHUB ↗</a>
+        <a href="https://linkedin.com/in/your-username" target="_blank" rel="noopener">LINKEDIN ↗</a>
       </div>
     </section>
   </main>
 
-  <footer>© <span id="year"></span> Your Name</footer>
+  <footer class="footer mono muted">
+    <span>© <span id="year"></span> ACHI</span>
+    <span class="glyph" aria-hidden="true">⁂</span>
+    <span>PRODUCT DESIGNER</span>
+  </footer>
+
   <script src="script.js"></script>
 </body>
 </html>
