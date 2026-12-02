@@ -180,17 +180,3 @@ h1 b { font-weight: inherit; }   /* emphasis only used by V2 */
 @media (max-width: 760px) {
   .switcher { top: auto; bottom: 12px; transform: none; flex-direction: row; }
 }
-
-/* ---------- V1 orange accents (borrowed from V3) ---------- */
-[data-version="1"][data-theme="light"] { --accent: #ff4a1c; }
-[data-version="1"][data-theme="dark"]  { --accent: #ff5a2c; }
-[data-version="1"] ::selection { background: var(--accent); color: #fff; }
-[data-version="1"] .header .name::before {
-  content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%;
-  background: var(--accent); margin-right: 10px; vertical-align: 1px;
-}
-[data-version="1"] .glyph { color: var(--accent); }
-[data-version="1"] .pill { background: var(--accent); border-color: var(--accent); color: #fff; }
-[data-version="1"] .switcher button[aria-pressed="true"] { background: var(--accent); color: #fff; }
-[data-version="1"] .ar svg { stroke: var(--accent); }
-[data-version="1"] .contact .links a:hover { color: var(--accent); }
