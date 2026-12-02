@@ -157,3 +157,26 @@ body.theme-anim, body.theme-anim * { transition: background-color .3s, color .3s
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
 }
+
+/* ---------- Version switcher (all versions) ---------- */
+.switcher {
+  position: fixed; z-index: 30; left: 10px; top: 50%; transform: translateY(-50%);
+  display: flex; flex-direction: column; gap: 2px; padding: 3px;
+  border: 1px solid var(--line); border-radius: 999px;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+}
+.switcher button {
+  font: inherit; letter-spacing: inherit; color: var(--muted);
+  background: none; border: 0; border-radius: 999px;
+  width: 32px; height: 32px; cursor: pointer;
+}
+.switcher button:hover { color: var(--text); }
+.switcher button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+.switcher button:focus-visible, .theme-toggle:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+
+h1 b { font-weight: inherit; }   /* emphasis only used by V2 */
+
+@media (max-width: 760px) {
+  .switcher { top: auto; bottom: 12px; transform: none; flex-direction: row; }
+}

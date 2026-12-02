@@ -18,6 +18,21 @@ toggle.addEventListener("click", () => {
   setTimeout(() => document.body.classList.remove("theme-anim"), 350);
 });
 
+// Design version switcher (V1 / V2 / V3) — saved in the browser and in the URL (?v=2)
+const versionButtons = document.querySelectorAll(".switcher button");
+function setVersion(v, save) {
+  root.dataset.version = v;
+  versionButtons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === v)));
+  if (save) {
+    localStorage.setItem("version", v);
+    const url = new URL(location.href);
+    url.searchParams.set("v", v);
+    history.replaceState(null, "", url);
+  }
+}
+setVersion(root.dataset.version || "1", false);
+versionButtons.forEach((b) => b.addEventListener("click", () => setVersion(b.dataset.v, true)));
+
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // Text "decode" effect: random characters resolve into the real text
