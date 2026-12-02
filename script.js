@@ -69,6 +69,9 @@ const io = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.2 });
 
+// Respect reduced-motion: keep project videos on their poster frame
+if (reduceMotion) document.querySelectorAll("video[autoplay]").forEach((v) => { v.removeAttribute("autoplay"); v.pause(); });
+
 if (reduceMotion) {
   document.querySelectorAll(".reveal").forEach((el) => el.classList.add("visible"));
 } else {

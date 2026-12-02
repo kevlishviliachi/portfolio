@@ -43,7 +43,7 @@
 }
 [data-version="3"] .work {
   counter-increment: work;
-  position: static; height: auto; margin: 0;
+  position: relative; height: auto; margin: 0;
   display: flex; flex-direction: column; gap: 18px;
 }
 [data-version="3"] .work:nth-child(even) { margin-top: 120px; }   /* staggered rhythm */
@@ -100,3 +100,4 @@
   [data-version="3"] .lead { font-size: 7.5vw; }
   [data-version="3"] .contact .links a { font-size: 12vw; }
 }
+[data-version="3"] .vid { aspect-ratio: 4 / 3; border-radius: 6px; }

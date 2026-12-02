@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Best of Wolt — Achi Kevlishvili</title>
+  <meta name="description" content="Best of Wolt quality program: rewarding merchants Consumers trust most. Case study by Achi Kevlishvili, Senior Product Designer.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=Inter+Tight:wght@400;500;600;800&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="v2.css">
+  <link rel="stylesheet" href="v3.css">
+  <link rel="stylesheet" href="case.css">
+  <script>
+    (function () {
+      var t = localStorage.getItem("theme") ||
+        (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      document.documentElement.dataset.theme = t;
+      var q = new URLSearchParams(location.search).get("v");
+      var v = /^[123]$/.test(q || "") ? q : (localStorage.getItem("version") || "1");
+      document.documentElement.dataset.version = v;
+    })();
+  </script>
+</head>
+<body class="case-page">
+  <div class="switcher mono" role="group" aria-label="Design version">
+    <button type="button" data-v="1">V1</button>
+    <button type="button" data-v="2">V2</button>
+    <button type="button" data-v="3">V3</button>
+  </div>
+
+  <header class="header">
+    <span class="glyph" aria-hidden="true">⁂</span>
+    <a href="index.html" class="mono name">ACHI KEVLISHVILI</a>
+    <nav class="mono">
+      <a href="index.html#work">WORK</a>
+      <a href="index.html#about">ABOUT</a>
+      <a href="index.html#contact">CONTACT</a>
+      <button id="theme" class="mono theme-toggle" type="button" aria-label="Switch to light mode">☀ LIGHT</button>
+    </nav>
+  </header>
+
+  <main class="case">
+    <a class="back mono muted" href="index.html#work">← ALL WORK</a>
+
+    <section class="case-hero">
+      <p class="mono muted">WOLT — BEST OF WOLT</p>
+      <h1 class="case-title">Best of Wolt quality program: Rewarding merchants Consumers trust most.</h1>
+      <dl class="facts mono">
+        <div><dt class="muted">ROLE</dt><dd>SENIOR PRODUCT DESIGNER</dd></div>
+        <div><dt class="muted">COMPANY</dt><dd>WOLT</dd></div>
+        <div><dt class="muted">SCOPE</dt><dd>RESTAURANTS &amp; RETAIL, MULTIPLE MARKETS</dd></div>
+        <div><dt class="muted">PLATFORMS</dt><dd>MERCHANT WEB, CONSUMER APP</dd></div>
+      </dl>
+    </section>
+
+    <figure class="shot reveal">
+      <video src="media/wolt/venue.mp4" poster="media/wolt/venue.jpg" autoplay muted loop playsinline preload="metadata"></video>
+      <figcaption class="mono muted">VENUE VIEW — LEVEL, BENEFITS AND PROGRESS TOWARD NEXT MONTH</figcaption>
+    </figure>
+
+    <section class="cols">
+      <div>
+        <h2 class="mono label">THE PROJECT</h2>
+        <p>Consumers on Wolt want to order from places they trust. But there's no clear signal for which venues consistently deliver. Best of Wolt closes that gap: Merchants who reach the highest operational bars earn benefits that compound level by level and order by order. Turning quality into visibility, and visibility into a loyal Consumer base.</p>
+      </div>
+      <div>
+        <h2 class="mono label">MY ROLE</h2>
+        <p>I owned the program end to end, from the visual language to the multi-level mechanic. Shaped the leveling and reward system in collaboration with multiple teams, turning operational signals like rejections and late orders into levels and benefits. Every progress state shows Merchants the cause and effect of their performance, and the path to improve. The system scales across Restaurants and Retail, in multiple markets.</p>
+      </div>
+    </section>
+
+    <section class="results">
+      <h2 class="mono label">THE RESULTS</h2>
+      <ul>
+        <li><span class="num">−12%</span><span class="mono muted">ORDER CANCELLATIONS</span></li>
+        <li><span class="num">−7%</span><span class="mono muted">LATE ORDERS OVER 10 MINUTES</span></li>
+        <li><span class="num">+8%</span><span class="mono muted">AVERAGE EARNINGS FOR VENUES THAT REACHED THE BEST LEVEL</span></li>
+        <li><span class="num">+100k</span><span class="mono muted">ORDERS FROM BEST OF WOLT LISTS IN THE CONSUMER APP</span></li>
+      </ul>
+    </section>
+
+    <figure class="shot wide reveal">
+      <img src="media/wolt/screens.jpg" alt="Five Consumer app screens: the Best of Wolt intro, a curated Best of Wolt list, a venue page with the Best badge, Wolt Rewards level progress with challenges, and notifications about new Best of Wolt places." loading="lazy" width="2400" height="992">
+      <figcaption class="mono muted">CONSUMER APP — BEST OF WOLT LISTS, VENUE BADGE, REWARDS CHALLENGES AND NOTIFICATIONS</figcaption>
+    </figure>
+
+    <section class="cols single">
+      <div>
+        <h2 class="sub-title">Managing quality at scale</h2>
+        <p>Franchise managers can oversee their venues performance all at once to know where to focus and what's the best action to improve.</p>
+      </div>
+    </section>
+
+    <figure class="shot reveal">
+      <video src="media/wolt/manager.mp4" poster="media/wolt/manager.jpg" autoplay muted loop playsinline preload="metadata"></video>
+      <figcaption class="mono muted">BEST OF WOLT MANAGER — EVERY VENUE'S LEVEL AND METRICS IN ONE VIEW</figcaption>
+    </figure>
+
+    <a class="next" href="index.html#work">
+      <span class="mono muted">BACK TO</span>
+      <span class="sub-title">All work <span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1 12h21"/><path d="M14 4l8 8-8 8"/></svg></span></span>
+    </a>
+  </main>
+
+  <footer class="footer mono muted">
+    <span>© <span id="year"></span> ACHI KEVLISHVILI</span>
+    <span class="glyph" aria-hidden="true">⁂</span>
+    <span>SENIOR PRODUCT DESIGNER</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

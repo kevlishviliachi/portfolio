@@ -182,3 +182,10 @@ h1 b { font-weight: inherit; }   /* emphasis only used by V2 */
 @media (max-width: 760px) {
   .switcher { top: auto; bottom: 12px; transform: none; flex-direction: row; }
 }
+
+/* ---------- Real project media + clickable cards ---------- */
+.vid { display: block; width: 100%; aspect-ratio: 631 / 394; object-fit: cover; background: var(--line); }
+.work .cover { position: absolute; inset: 0; z-index: 2; }
+.work .cover:focus-visible { outline: 2px solid var(--text); outline-offset: 6px; }
+.work:has(.cover:focus-visible) .ar { width: 0.84em; }
+.work:has(.cover:focus-visible) .ar svg { transform: none; }

@@ -1,0 +1,72 @@
+/* ==========================================================
+   Case study pages (e.g. wolt.html). Uses the same tokens as
+   the home page, so V1/V2/V3 and light/dark carry over.
+   ========================================================== */
+.case { padding: 0 var(--m); }
+.case .back { display: inline-block; margin-top: 40px; }
+.case .back:hover { color: var(--text); }
+
+.case-hero { max-width: 1100px; margin: 0 auto; padding: 80px 0 72px; }
+.case-title {
+  font-family: var(--serif); font-weight: 400;
+  font-size: clamp(40px, 5.2vw, 76px); line-height: 1; letter-spacing: -0.01em;
+  margin: 22.5px 0 48px;
+}
+.facts {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+  border-top: 1px solid var(--line); padding-top: 20px;
+}
+.facts dt { margin-bottom: 6px; }
+.facts dd { margin: 0; }
+
+.shot { margin: 0 0 120px; }
+.shot video, .shot img { display: block; width: 100%; height: auto; background: var(--line); }
+.shot figcaption { margin-top: 14px; }
+
+.cols {
+  max-width: 1100px; margin: 0 auto 120px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6vw;
+}
+.cols.single { grid-template-columns: minmax(0, 720px); margin-bottom: 56px; }
+.cols p { font-size: 18px; line-height: 1.6; color: var(--text); opacity: .85; }
+.case .label { margin-bottom: 16px; }
+
+.sub-title {
+  font-family: var(--serif); font-weight: 400;
+  font-size: clamp(32px, 3.32vw, 48px); line-height: 1; letter-spacing: -0.005em;
+  margin-bottom: 20px;
+}
+
+.results { max-width: 1100px; margin: 0 auto 120px; }
+.results ul { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.results li { border-top: 1px solid var(--line); padding-top: 18px; display: flex; flex-direction: column; gap: 12px; }
+.results .num {
+  font-family: var(--serif); font-size: clamp(48px, 5vw, 72px); line-height: .9; letter-spacing: -0.01em;
+}
+
+.next {
+  display: flex; flex-direction: column; gap: 10px; align-items: center; text-align: center;
+  padding: 80px 0 120px; border-top: 1px solid var(--line);
+}
+.next .sub-title { margin: 0; }
+.next:hover .ar { width: 0.84em; }
+.next:hover .ar svg { transform: none; }
+
+/* Version tweaks */
+[data-version="2"] .case-title { text-transform: uppercase; font-size: clamp(40px, 5.86vw, 84px); line-height: .95; }
+[data-version="2"] .sub-title,
+[data-version="2"] .results .num { text-transform: uppercase; }
+[data-version="3"] .case-title,
+[data-version="3"] .sub-title,
+[data-version="3"] .results .num { font-family: var(--grot); font-weight: 600; letter-spacing: -0.04em; }
+[data-version="3"] .results .num { color: var(--accent); }
+[data-version="3"] .shot video, [data-version="3"] .shot img { border-radius: 6px; }
+
+@media (max-width: 760px) {
+  .case-hero { padding: 48px 0 40px; }
+  .facts { grid-template-columns: 1fr 1fr; }
+  .cols { grid-template-columns: 1fr; gap: 40px; margin-bottom: 72px; }
+  .cols p { font-size: 16px; }
+  .results ul { grid-template-columns: 1fr 1fr; gap: 28px 16px; }
+  .shot { margin-bottom: 72px; }
+}

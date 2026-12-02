@@ -30,7 +30,7 @@
 /* Works: full-width media with a 3-column caption row */
 [data-version="2"] .works { padding: 60px var(--m) 0; }
 [data-version="2"] .work {
-  position: static; height: auto; margin: 0 0 120px;
+  position: relative; height: auto; margin: 0 0 120px;
   display: flex; flex-direction: column; gap: 18px;
 }
 [data-version="2"] .work .media,
@@ -73,3 +73,5 @@
   [data-version="2"] .contact .links a { font-size: 10vw; }
   [data-version="2"] .work { margin-bottom: 72px; }
 }
+[data-version="2"] .vid { aspect-ratio: 1328 / 600; }
+@media (max-width: 760px) { [data-version="2"] .vid { aspect-ratio: 4 / 3; } }
