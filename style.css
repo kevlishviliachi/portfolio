@@ -65,8 +65,10 @@ body.theme-anim, body.theme-anim * { transition: background-color .3s, color .3s
   padding: 2px 10px; margin-bottom: 22.5px;
 }
 .hero h1 {
-  font-weight: 400; font-size: clamp(32px, 3.4vw, 49px); line-height: 1.1;
-  letter-spacing: -0.01em; max-width: 54vw; margin-bottom: 22.5px;
+  /* matches brannon.systems heading: Inter 400, 40px / 48px, normal tracking */
+  font-family: "Inter", system-ui, sans-serif;
+  font-weight: 400; font-size: 40px; line-height: 48px;
+  letter-spacing: normal; max-width: 780px; margin-bottom: 22.5px;
 }
 
 .rule {
@@ -146,7 +148,7 @@ body.theme-anim, body.theme-anim * { transition: background-color .3s, color .3s
   :root { --m: 20px; --lbl: 12px; }
   .header nav a { display: none; }
   .hero { padding: 72px var(--m) 56px; }
-  .hero h1 { max-width: none; }
+  .hero h1 { max-width: none; font-size: 30px; line-height: 36px; }
   .works { padding: 40px var(--m) 0; }
   .work { height: auto; margin-bottom: 80px; display: flex; flex-direction: column; gap: 24px; }
   .work .media, .work .info, .work.flip .media, .work.flip .info { position: static; width: auto; }
