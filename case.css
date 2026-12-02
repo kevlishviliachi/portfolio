@@ -1,6 +1,6 @@
 /* ==========================================================
    Case study pages (e.g. wolt.html). Uses the same tokens as
-   the home page, so V1/V2/V3 and light/dark carry over.
+   the home page, so light/dark carries over.
    ========================================================== */
 .case { padding: 0 var(--m); }
 .case .back { display: inline-block; margin-top: 40px; }
@@ -51,16 +51,6 @@
 .next .sub-title { margin: 0; }
 .next:hover .ar { width: 0.84em; }
 .next:hover .ar svg { transform: none; }
-
-/* Version tweaks */
-[data-version="2"] .case-title { text-transform: uppercase; font-size: clamp(40px, 5.86vw, 84px); line-height: .95; }
-[data-version="2"] .sub-title,
-[data-version="2"] .results .num { text-transform: uppercase; }
-[data-version="3"] .case-title,
-[data-version="3"] .sub-title,
-[data-version="3"] .results .num { font-family: var(--grot); font-weight: 600; letter-spacing: -0.04em; }
-[data-version="3"] .results .num { color: var(--accent); }
-[data-version="3"] .shot video, [data-version="3"] .shot img { border-radius: 6px; }
 
 @media (max-width: 760px) {
   .case-hero { padding: 48px 0 40px; }

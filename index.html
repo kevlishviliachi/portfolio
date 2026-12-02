@@ -7,28 +7,18 @@
   <meta name="description" content="Achi Kevlishvili — Senior Product Designer. Selected work, about and contact.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=Inter+Tight:wght@400;500;600;800&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="v2.css">
-  <link rel="stylesheet" href="v3.css">
   <script>
     // Set theme before first paint to avoid a flash
     (function () {
       var t = localStorage.getItem("theme") ||
         (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
       document.documentElement.dataset.theme = t;
-      var q = new URLSearchParams(location.search).get("v");
-      var v = /^[123]$/.test(q || "") ? q : (localStorage.getItem("version") || "1");
-      document.documentElement.dataset.version = v;
     })();
   </script>
 </head>
 <body>
-  <div class="switcher mono" role="group" aria-label="Design version">
-    <button type="button" data-v="1">V1</button>
-    <button type="button" data-v="2">V2</button>
-    <button type="button" data-v="3">V3</button>
-  </div>
   <header class="header">
     <span class="glyph" aria-hidden="true">⁂</span>
     <a href="#top" class="mono name">ACHI KEVLISHVILI</a>
