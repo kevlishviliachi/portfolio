@@ -1,14 +1,16 @@
-# პორტფოლიო
+# Portfolio
 
-პერსონალური პორტფოლიო საიტი — სუფთა HTML, CSS და JavaScript, build-ის გარეშე.
+Personal portfolio website — plain HTML, CSS and JavaScript, no build step.
 
-## ფაილები
-- `index.html` — შიგთავსი (სახელი, პროექტები, უნარები, კონტაქტი)
-- `style.css` — დიზაინი (ფერები ზემოთ `:root`-შია)
-- `script.js` — ბნელი/ნათელი თემა და ანიმაციები
+Live: https://portfolio-nu-ecru-23.vercel.app
 
-## ლოკალურად ნახვა
-უბრალოდ გახსენი `index.html` ბრაუზერში.
+## Files
+- `index.html` — content (name, projects, skills, contact)
+- `style.css` — styling (colors live in `:root` at the top)
+- `script.js` — dark/light theme and scroll animations
+
+## Run locally
+Just open `index.html` in a browser.
 
 ## Deploy
-რეპო მიბმულია Vercel-ზე — ყოველი `git push` ავტომატურად აახლებს საიტს.
+The repo is connected to Vercel — every push to `main` redeploys the site automatically.

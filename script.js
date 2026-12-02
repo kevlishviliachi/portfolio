@@ -1,7 +1,7 @@
-// წელი ფუტერში
+// Current year in footer
 document.getElementById("year").textContent = new Date().getFullYear();
 
-// ბნელი / ნათელი თემა (ინახება ბრაუზერში)
+// Dark / light theme (saved in the browser)
 const root = document.documentElement;
 const saved = localStorage.getItem("theme");
 if (saved) root.dataset.theme = saved;
@@ -13,7 +13,7 @@ document.getElementById("theme").addEventListener("click", () => {
   localStorage.setItem("theme", next);
 });
 
-// სექციების გამოჩენა სქროლისას
+// Reveal sections on scroll
 const io = new IntersectionObserver((entries) => {
   entries.forEach((e) => {
     if (e.isIntersecting) {
