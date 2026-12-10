@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sweed — Achi Kevlishvili</title>
+  <meta name="description" content="Sweed case study by Achi Kevlishvili, Senior/Staff Product Designer: A/B testing with Sweed AI in Workflows and the Sweed admin platform.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="case.css">
+  <script>
+    (function () {
+      var t = localStorage.getItem("theme") ||
+        (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+</head>
+<body class="case-page">
+  <header class="header">
+    <span class="glyph" aria-hidden="true">⁂</span>
+    <a href="index.html" class="mono name">ACHI KEVLISHVILI</a>
+    <nav class="mono">
+      <a href="index.html#work">WORK</a>
+      <a href="index.html#about">ABOUT</a>
+      <a href="index.html#contact">CONTACT</a>
+      <button id="theme" class="mono theme-toggle" type="button" aria-label="Switch to light mode">☀ LIGHT</button>
+    </nav>
+  </header>
+
+  <main class="case">
+    <a class="back mono muted" href="index.html#work">← ALL WORK</a>
+
+    <section class="case-hero">
+      <p class="mono muted">SWEED — <a href="https://sweedpos.com" target="_blank" rel="noopener">SWEEDPOS.COM ↗</a></p>
+      <h1 class="case-title">Designing the control hub for regulated retail.</h1>
+      <dl class="facts mono">
+        <div><dt class="muted">ROLE</dt><dd>SENIOR/STAFF PRODUCT DESIGNER</dd></div>
+        <div><dt class="muted">COMPANY</dt><dd>SWEED, AI POINT OF SALE</dd></div>
+        <div><dt class="muted">YEARS</dt><dd>DEC 2023 – FEB 2026</dd></div>
+        <div><dt class="muted">PROJECTS</dt><dd><a href="#ab">01 A/B TESTING WITH SWEED AI</a><br><a href="#admin">02 ADMIN PLATFORM</a></dd></div>
+      </dl>
+    </section>
+
+    <figure class="shot reveal">
+      <video src="media/sweed/reel.mp4" poster="media/sweed/reel.jpg" autoplay muted loop playsinline preload="metadata"></video>
+      <figcaption class="mono muted">THE SWEED ADMIN — CHECKOUT, INVENTORY, E-COMMERCE AND DELIVERY IN ONE SYSTEM</figcaption>
+    </figure>
+
+    <ul class="results">
+      <li><span class="num">2.8x</span><span class="mono muted">ORDER-PLACED RATE</span></li>
+      <li><span class="num">+$27</span><span class="mono muted">REVENUE PER USER</span></li>
+      <li><span class="num">−15%</span><span class="mono muted">SUPPORT LOAD</span></li>
+      <li><span class="num">+25%</span><span class="mono muted">ADMIN ENGAGEMENT</span></li>
+    </ul>
+
+    <!-- 01 — A/B testing with Sweed AI -->
+    <section class="chapter" id="ab">
+      <header class="chapter-head">
+        <p class="mono muted">01 / A/B TESTING WITH SWEED AI</p>
+        <h2 class="sub-title">Sweed AI drafts, the test decides.</h2>
+        <p class="lede">Workflows could send only one version of an email. I designed A/B testing inside the campaign builder, with Sweed AI tuning the setup, drafting variants, checking compliance and explaining the winner.</p>
+      </header>
+
+      <figure class="shot reveal">
+          <video src="media/sweed/ai.mp4" poster="media/sweed/ai.jpg" autoplay muted loop playsinline preload="none"></video>
+          <figcaption class="mono muted">GENERATE VARIANTS — THE MARKETER DESCRIBES THE GOAL, SWEED AI WRITES THE OPTIONS</figcaption>
+        </figure>
+
+      <figure class="shot reveal ab" aria-label="Diagram: a workflow of Audience (lapsed 30+ days), Delay (Friday 5 PM) and an A/B test Email that branches into three variants. Order rate: Variant 1 8.7%, Variant 2 14.0%, Variant 3 10.4%. Variants 2 and 3 were drafted by Sweed AI.">
+        <div class="ab-panel">
+          <p class="mono ab-label"><b>01</b> TEST: 30% OF THE SEGMENT GETS THREE VARIANTS</p>
+          <div class="ab-flow">
+            <div class="ab-steps">
+              <div class="ab-node"><span>Audience</span><small class="mono">LAPSED 30+ DAYS</small></div>
+              <div class="ab-node"><span>Delay</span><small class="mono">FRI, 5 PM</small></div>
+              <div class="ab-node"><span>Email</span><small class="mono">A/B TEST</small></div>
+            </div>
+            <svg class="ab-branch" viewBox="0 0 100 240" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 120 C 45 120, 40 30, 100 30"/><path d="M0 120 L 100 120"/><path d="M0 120 C 45 120, 40 210, 100 210"/>
+            </svg>
+            <div class="ab-vars">
+              <p class="mono muted ab-metric-label">ORDER RATE</p>
+              <div class="ab-var"><span class="ab-pill">Variant 1</span><span class="ab-rate"><b>8.7%</b><i style="--w: 54%"></i></span></div>
+              <div class="ab-var ai"><span class="ab-pill">Variant 2</span><span class="ab-rate"><b>14.0%</b><i style="--w: 88%"></i></span></div>
+              <div class="ab-var ai"><span class="ab-pill">Variant 3</span><span class="ab-rate"><b>10.4%</b><i style="--w: 65%"></i></span></div>
+            </div>
+          </div>
+          <p class="mono muted ab-key"><i></i> DRAFTED BY SWEED AI</p>
+        </div>
+        <figcaption class="mono muted">AI PRODUCES OPTIONS, THE TEST PICKS THE WINNER — EVERY SUGGESTION LABELED AND REVERSIBLE</figcaption>
+      </figure>
+    </section>
+
+    <!-- 02 — Admin platform -->
+    <section class="chapter" id="admin">
+      <header class="chapter-head">
+        <p class="mono muted">02 / ADMIN PLATFORM</p>
+        <h2 class="sub-title">One admin for the whole store.</h2>
+        <p class="lede">I led design across the internal admin during rapid growth and redesigned its core operational workflows, from dispatch to cash shifts, around shared UX principles.</p>
+      </header>
+
+      <figure class="shot reveal">
+          <video src="media/sweed/ecommerce.mp4" poster="media/sweed/ecommerce.jpg" autoplay muted loop playsinline preload="none"></video>
+          <figcaption class="mono muted">DISPATCH — LIVE ORDERS, DRIVERS AND ALERTS ON ONE MAP</figcaption>
+        </figure>
+
+      <div class="pair">
+        <figure class="shot reveal">
+          <video src="media/sweed/customers.mp4" poster="media/sweed/customers.jpg" autoplay muted loop playsinline preload="none"></video>
+          <figcaption class="mono muted">CUSTOMERS — PURCHASE HISTORY AND LOYALTY</figcaption>
+        </figure>
+        <figure class="shot reveal">
+          <video src="media/sweed/operations.mp4" poster="media/sweed/operations.jpg" autoplay muted loop playsinline preload="none"></video>
+          <figcaption class="mono muted">MONEY — CASH DRAWER SHIFTS</figcaption>
+        </figure>
+      </div>
+      <div class="pair">
+        <figure class="shot reveal">
+          <video src="media/sweed/settings.mp4" poster="media/sweed/settings.jpg" autoplay muted loop playsinline preload="none"></video>
+          <figcaption class="mono muted">SETTINGS — STORE SCHEDULE</figcaption>
+        </figure>
+        <figure class="shot reveal">
+          <video src="media/sweed/store-setup.mp4" poster="media/sweed/store-setup.jpg" autoplay muted loop playsinline preload="none"></video>
+          <figcaption class="mono muted">STORE SETUP — BRANDS AND CATALOG</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <a class="next" href="wolt.html">
+      <span class="mono muted">NEXT CASE</span>
+      <span class="sub-title">Wolt <span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1 12h21"/><path d="M14 4l8 8-8 8"/></svg></span></span>
+    </a>
+  </main>
+
+  <footer class="footer mono muted">
+    <span>© <span id="year"></span> ACHI KEVLISHVILI</span>
+    <span class="glyph" aria-hidden="true">⁂</span>
+    <span>SENIOR PRODUCT DESIGNER</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
