@@ -37,7 +37,7 @@
 .shot video, .shot img { display: block; width: 100%; height: auto; background: var(--line); }
 .shot figcaption { margin-top: 14px; }
 
-.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 2.2vw; align-items: start; }
+.pair { display: grid; grid-template-columns: var(--a, 1fr) var(--b, 1fr); gap: 2.2vw; align-items: start; }
 
 .results {
   max-width: 1100px; margin: 0 auto 72px; list-style: none;
