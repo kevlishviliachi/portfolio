@@ -40,7 +40,7 @@
         <div><dt class="muted">ROLE</dt><dd>SENIOR/STAFF PRODUCT DESIGNER</dd></div>
         <div><dt class="muted">COMPANY</dt><dd>SWEED, AI POINT OF SALE</dd></div>
         <div><dt class="muted">YEARS</dt><dd>DEC 2023 – FEB 2026</dd></div>
-        <div><dt class="muted">PROJECTS</dt><dd><a href="#ab">01 A/B TESTING WITH SWEED AI</a><br><a href="#admin">02 ADMIN PLATFORM</a></dd></div>
+        <div><dt class="muted">PROJECTS</dt><dd><a href="#ab">01 A/B TESTING WITH SWEED AI</a><br><a href="#admin">02 ACROSS THE PLATFORM</a></dd></div>
       </dl>
     </section>
 
@@ -61,17 +61,24 @@
       <header class="chapter-head">
         <p class="mono muted">01 / A/B TESTING WITH SWEED AI</p>
         <h2 class="sub-title">Sweed AI drafts, the test decides.</h2>
-        <p class="lede">Workflows could send only one version of an email. I designed A/B testing inside the campaign builder, with Sweed AI tuning the setup, drafting variants, checking compliance and explaining the winner.</p>
+        <p class="lede">A Workflows step could send only one email, so every campaign was a guess. Now a test is a property of the step: choose the share, the metric and the duration, and Sweed AI drafts the variants.</p>
       </header>
 
       <figure class="shot reveal">
-          <video src="media/sweed/ai.mp4" poster="media/sweed/ai.jpg" autoplay muted loop playsinline preload="none"></video>
-          <figcaption class="mono muted">GENERATE VARIANTS — THE MARKETER DESCRIBES THE GOAL, SWEED AI WRITES THE OPTIONS</figcaption>
-        </figure>
+        <video src="media/sweed/ai.mp4" poster="media/sweed/ai.jpg" autoplay muted loop playsinline preload="none"></video>
+        <figcaption class="mono muted">GENERATE VARIANTS — THE MARKETER DESCRIBES THE GOAL, SWEED AI WRITES THE OPTIONS</figcaption>
+      </figure>
 
-      <figure class="shot reveal ab" aria-label="Diagram: a workflow of Audience (lapsed 30+ days), Delay (Friday 5 PM) and an A/B test Email that branches into three variants. Order rate: Variant 1 8.7%, Variant 2 14.0%, Variant 3 10.4%. Variants 2 and 3 were drafted by Sweed AI.">
+      <figure class="shot reveal ab" data-step="1" aria-label="Animated diagram in three steps. 1: a workflow of Audience (lapsed 30+ days), Delay (Friday 5 PM) and an A/B test Email sends three variants to 30% of the segment; order rates 8.7%, 14.0% and 10.4%. 2: Variant 2, drafted by Sweed AI, wins with 14.1%. 3: the winner goes to the other 70% of the segment.">
         <div class="ab-panel">
-          <p class="mono ab-label"><b>01</b> TEST: 30% OF THE SEGMENT GETS THREE VARIANTS</p>
+          <div class="ab-top">
+            <p class="mono ab-label" aria-live="polite"><b>01</b> <span>TEST: 30% OF THE SEGMENT GETS THREE VARIANTS</span></p>
+            <div class="ab-steps-nav mono" role="group" aria-label="Diagram step">
+              <button type="button" data-go="1" aria-pressed="true">01</button>
+              <button type="button" data-go="2" aria-pressed="false">02</button>
+              <button type="button" data-go="3" aria-pressed="false">03</button>
+            </div>
+          </div>
           <div class="ab-flow">
             <div class="ab-steps">
               <div class="ab-node"><span>Audience</span><small class="mono">LAPSED 30+ DAYS</small></div>
@@ -79,54 +86,109 @@
               <div class="ab-node"><span>Email</span><small class="mono">A/B TEST</small></div>
             </div>
             <svg class="ab-branch" viewBox="0 0 100 240" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M0 120 C 45 120, 40 30, 100 30"/><path d="M0 120 L 100 120"/><path d="M0 120 C 45 120, 40 210, 100 210"/>
+              <path class="p1" d="M0 120 C 45 120, 40 30, 100 30"/><path class="p2" d="M0 120 L 100 120"/><path class="p3" d="M0 120 C 45 120, 40 210, 100 210"/>
             </svg>
             <div class="ab-vars">
               <p class="mono muted ab-metric-label">ORDER RATE</p>
-              <div class="ab-var"><span class="ab-pill">Variant 1</span><span class="ab-rate"><b>8.7%</b><i style="--w: 54%"></i></span></div>
-              <div class="ab-var ai"><span class="ab-pill">Variant 2</span><span class="ab-rate"><b>14.0%</b><i style="--w: 88%"></i></span></div>
-              <div class="ab-var ai"><span class="ab-pill">Variant 3</span><span class="ab-rate"><b>10.4%</b><i style="--w: 65%"></i></span></div>
+              <div class="ab-var v1"><span class="ab-pill">Variant 1</span><span class="ab-rate"><b>8.7%</b><i style="--w: 54%"></i></span></div>
+              <div class="ab-var v2 ai"><small class="mono ab-win">WINNER</small><span class="ab-pill">Variant 2</span><span class="ab-rate"><b data-s1="14.0%" data-s2="14.1%">14.0%</b><i style="--w: 88%"></i></span><span class="ab-rest">Rest of segment</span></div>
+              <div class="ab-var v3 ai"><span class="ab-pill">Variant 3</span><span class="ab-rate"><b>10.4%</b><i style="--w: 65%"></i></span></div>
             </div>
           </div>
           <p class="mono muted ab-key"><i></i> DRAFTED BY SWEED AI</p>
         </div>
-        <figcaption class="mono muted">AI PRODUCES OPTIONS, THE TEST PICKS THE WINNER — EVERY SUGGESTION LABELED AND REVERSIBLE</figcaption>
+        <figcaption class="mono muted">TEST, PICK THE WINNER, SEND IT TO EVERYONE ELSE — EVERY AI SUGGESTION LABELED AND REVERSIBLE</figcaption>
       </figure>
+
+      <ul class="roles">
+        <li><span class="role-name">Tunes the setup</span><span class="mono muted">SHARE, METRIC AND DURATION FROM SEGMENT SIZE AND GOAL</span></li>
+        <li><span class="role-name">Drafts variants</span><span class="mono muted">FROM THE CATALOG, ACTIVE PROMOS AND PAST PURCHASES</span></li>
+        <li><span class="role-name">Checks compliance</span><span class="mono muted">AGAINST CANNABIS ADVERTISING RULES, ONE-CLICK REWRITE</span></li>
+        <li><span class="role-name">Explains the result</span><span class="mono muted">WHY THE WINNER WON AND WHAT TO TEST NEXT</span></li>
+      </ul>
+
+      <figure class="shot reveal ba" aria-label="Before and with A/B testing, Curaleaf email campaigns, November to December 2024. Order-placed rate 9% to 26%. Open rate about 18% to 21.5%. Median revenue per user $140 to $167.">
+        <div class="ba-panel">
+          <p class="mono muted ba-key"><i class="before"></i> BEFORE <i class="after"></i> WITH A/B TESTING</p>
+          <div class="ba-row"><p class="ba-name">Order-placed rate</p>
+            <div class="ba-bar before"><i style="--w: 35%"></i><b class="mono">9%</b></div>
+            <div class="ba-bar after"><i style="--w: 100%"></i><b class="mono">26%</b></div></div>
+          <div class="ba-row"><p class="ba-name">Open rate</p>
+            <div class="ba-bar before"><i style="--w: 84%"></i><b class="mono">~18%</b></div>
+            <div class="ba-bar after"><i style="--w: 100%"></i><b class="mono">21.5%</b></div></div>
+          <div class="ba-row"><p class="ba-name">Median revenue per user</p>
+            <div class="ba-bar before"><i style="--w: 84%"></i><b class="mono">$140</b></div>
+            <div class="ba-bar after"><i style="--w: 100%"></i><b class="mono">$167</b></div></div>
+        </div>
+        <figcaption class="mono muted">CURALEAF EMAIL CAMPAIGNS, NOV–DEC 2024 — CLICK-THROUGH RATE +12%</figcaption>
+      </figure>
+
+      <p class="mono muted launch">LAUNCHED IN AUGUST 2026 AS PART OF SWEED'S AI MARKETING RELEASE</p>
     </section>
 
-    <!-- 02 — Admin platform -->
+    <!-- 02 — Across the platform -->
     <section class="chapter" id="admin">
       <header class="chapter-head">
-        <p class="mono muted">02 / ADMIN PLATFORM</p>
-        <h2 class="sub-title">One admin for the whole store.</h2>
-        <p class="lede">I led design across the internal admin during rapid growth and redesigned its core operational workflows, from dispatch to cash shifts, around shared UX principles.</p>
+        <p class="mono muted">02 / ACROSS THE PLATFORM</p>
+        <h2 class="sub-title">The admin portal, end to end.</h2>
+        <p class="lede">Work across every product stream of the portal, not a single vertical: unifying interaction patterns and product logic so the whole admin feels like one predictable system.</p>
       </header>
 
-      <figure class="shot reveal">
+      <article class="module reveal">
+        <header class="module-head">
+          <p class="mono muted">01</p>
+          <h3 class="module-name">E-commerce / Marketing</h3>
+          <p class="module-line">A small UX ambiguity can mean lost revenue or the wrong offer on the storefront.</p>
+        </header>
+        <figure class="shot">
           <video src="media/sweed/ecommerce.mp4" poster="media/sweed/ecommerce.jpg" autoplay muted loop playsinline preload="none"></video>
           <figcaption class="mono muted">DISPATCH — LIVE ORDERS, DRIVERS AND ALERTS ON ONE MAP</figcaption>
         </figure>
-
-      <div class="pair">
-        <figure class="shot reveal">
+      </article>
+      <article class="module reveal">
+        <header class="module-head">
+          <p class="mono muted">02</p>
+          <h3 class="module-name">Customers</h3>
+          <p class="module-line">Clarity and robustness over visual novelty: validation, documents and compliance before every sale.</p>
+        </header>
+        <figure class="shot">
           <video src="media/sweed/customers.mp4" poster="media/sweed/customers.jpg" autoplay muted loop playsinline preload="none"></video>
-          <figcaption class="mono muted">CUSTOMERS — PURCHASE HISTORY AND LOYALTY</figcaption>
+          <figcaption class="mono muted">CUSTOMER PROFILE — PURCHASE HISTORY AND LOYALTY</figcaption>
         </figure>
-        <figure class="shot reveal">
+      </article>
+      <article class="module reveal">
+        <header class="module-head">
+          <p class="mono muted">03</p>
+          <h3 class="module-name">Store Setup</h3>
+          <p class="module-line">One wrong setting can change pricing, eligibility or fulfillment, so settings read before they change.</p>
+        </header>
+        <figure class="shot">
+          <video src="media/sweed/store-setup.mp4" poster="media/sweed/store-setup.jpg" autoplay muted loop playsinline preload="none"></video>
+          <figcaption class="mono muted">STORE SETUP — BRANDS, PRODUCTS AND CATALOG</figcaption>
+        </figure>
+      </article>
+      <article class="module reveal">
+        <header class="module-head">
+          <p class="mono muted">04</p>
+          <h3 class="module-name">Settings</h3>
+          <p class="module-line">Platform-wide decisions made safer, not just easier to click through.</p>
+        </header>
+        <figure class="shot">
+          <video src="media/sweed/settings.mp4" poster="media/sweed/settings.jpg" autoplay muted loop playsinline preload="none"></video>
+          <figcaption class="mono muted">SETTINGS — STORE SCHEDULE, RULES AND TEMPLATES</figcaption>
+        </figure>
+      </article>
+      <article class="module reveal">
+        <header class="module-head">
+          <p class="mono muted">05</p>
+          <h3 class="module-name">Dashboard / Reports / Money / Inventory</h3>
+          <p class="module-line">System-level, not one-off pages: every expected-versus-actual gap visible at a glance.</p>
+        </header>
+        <figure class="shot">
           <video src="media/sweed/operations.mp4" poster="media/sweed/operations.jpg" autoplay muted loop playsinline preload="none"></video>
           <figcaption class="mono muted">MONEY — CASH DRAWER SHIFTS</figcaption>
         </figure>
-      </div>
-      <div class="pair">
-        <figure class="shot reveal">
-          <video src="media/sweed/settings.mp4" poster="media/sweed/settings.jpg" autoplay muted loop playsinline preload="none"></video>
-          <figcaption class="mono muted">SETTINGS — STORE SCHEDULE</figcaption>
-        </figure>
-        <figure class="shot reveal">
-          <video src="media/sweed/store-setup.mp4" poster="media/sweed/store-setup.jpg" autoplay muted loop playsinline preload="none"></video>
-          <figcaption class="mono muted">STORE SETUP — BRANDS AND CATALOG</figcaption>
-        </figure>
-      </div>
+      </article>
     </section>
 
     <a class="next" href="wolt.html">
@@ -142,5 +204,28 @@
   </footer>
 
   <script src="script.js"></script>
+  <script>
+    // A/B diagram: steps 01 → 02 → 03 while on screen; buttons jump to a step
+    (function () {
+      var fig = document.querySelector(".ab"); if (!fig) return;
+      var labels = { 1: "TEST: 30% OF THE SEGMENT GETS THREE VARIANTS", 2: "SWEED AI VARIANT 2 BRINGS THE MOST ORDERS", 3: "THE WINNER GOES TO THE OTHER 70%" };
+      var rate = fig.querySelector("[data-s1]"), label = fig.querySelector(".ab-label"), btns = fig.querySelectorAll("[data-go]");
+      var step = 1, timer = null, manual = false;
+      function go(n) {
+        step = n; fig.dataset.step = n;
+        label.querySelector("b").textContent = "0" + n; label.querySelector("span").textContent = labels[n];
+        rate.textContent = n === 1 ? rate.dataset.s1 : rate.dataset.s2;
+        btns.forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.go === n)); });
+      }
+      btns.forEach(function (b) { b.addEventListener("click", function () { manual = true; clearInterval(timer); go(+b.dataset.go); }); });
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          clearInterval(timer);
+          if (e.isIntersecting && !manual) timer = setInterval(function () { go(step % 3 + 1); }, 3400);
+        });
+      }, { threshold: 0.4 }).observe(fig);
+    })();
+  </script>
 </body>
 </html>
