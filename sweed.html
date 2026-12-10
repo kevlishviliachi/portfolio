@@ -69,16 +69,9 @@
         <figcaption class="mono muted">GENERATE VARIANTS — THE MARKETER DESCRIBES THE GOAL, SWEED AI WRITES THE OPTIONS</figcaption>
       </figure>
 
-      <figure class="shot reveal ab" data-step="1" aria-label="Animated diagram in three steps. 1: a workflow of Audience (lapsed 30+ days), Delay (Friday 5 PM) and an A/B test Email sends three variants to 30% of the segment; order rates 8.7%, 14.0% and 10.4%. 2: Variant 2, drafted by Sweed AI, wins with 14.1%. 3: the winner goes to the other 70% of the segment.">
+      <figure class="shot reveal ab" aria-label="Looping animated diagram. 1: a workflow of Audience (lapsed 30+ days), Delay (Friday 5 PM) and an A/B test Email sends three variants to 30% of the segment; order rates 8.7%, 14.0% and 10.4%. 2: Variant 2, drafted by Sweed AI, wins with 14.1%. 3: the winner goes to the other 70% of the segment.">
         <div class="ab-panel">
-          <div class="ab-top">
-            <p class="mono ab-label" aria-live="polite"><b>01</b> <span>TEST: 30% OF THE SEGMENT GETS THREE VARIANTS</span></p>
-            <div class="ab-steps-nav mono" role="group" aria-label="Diagram step">
-              <button type="button" data-go="1" aria-pressed="true">01</button>
-              <button type="button" data-go="2" aria-pressed="false">02</button>
-              <button type="button" data-go="3" aria-pressed="false">03</button>
-            </div>
-          </div>
+          <p class="mono ab-label" aria-hidden="true"><b>01</b> <span>TEST: 30% OF THE SEGMENT GETS THREE VARIANTS</span></p>
           <div class="ab-flow">
             <div class="ab-steps">
               <div class="ab-node"><span>Audience</span><small class="mono">LAPSED 30+ DAYS</small></div>
@@ -86,13 +79,13 @@
               <div class="ab-node"><span>Email</span><small class="mono">A/B TEST</small></div>
             </div>
             <svg class="ab-branch" viewBox="0 0 100 240" preserveAspectRatio="none" aria-hidden="true">
-              <path class="p1" d="M0 120 C 45 120, 40 30, 100 30"/><path class="p2" d="M0 120 L 100 120"/><path class="p3" d="M0 120 C 45 120, 40 210, 100 210"/>
+              <path class="b1" pathLength="1" d="M0 120 C 45 120, 40 30, 100 30"/><path class="b2" pathLength="1" d="M0 120 L 100 120"/><path class="b3" pathLength="1" d="M0 120 C 45 120, 40 210, 100 210"/>
             </svg>
             <div class="ab-vars">
               <p class="mono muted ab-metric-label">ORDER RATE</p>
-              <div class="ab-var v1"><span class="ab-pill">Variant 1</span><span class="ab-rate"><b>8.7%</b><i style="--w: 54%"></i></span></div>
-              <div class="ab-var v2 ai"><small class="mono ab-win">WINNER</small><span class="ab-pill">Variant 2</span><span class="ab-rate"><b data-s1="14.0%" data-s2="14.1%">14.0%</b><i style="--w: 88%"></i></span><span class="ab-rest">Rest of segment</span></div>
-              <div class="ab-var v3 ai"><span class="ab-pill">Variant 3</span><span class="ab-rate"><b>10.4%</b><i style="--w: 65%"></i></span></div>
+              <div class="ab-var v1"><span class="ab-pill">Variant 1</span><span class="ab-rate"><b data-to="8.7">8.7%</b><i style="--w: 54%"></i></span></div>
+              <div class="ab-var v2 ai"><small class="mono ab-win">WINNER</small><span class="ab-pill">Variant 2</span><span class="ab-rate"><b data-to="14.0">14.0%</b><i style="--w: 88%"></i></span><span class="ab-rest">Rest of segment</span></div>
+              <div class="ab-var v3 ai"><span class="ab-pill">Variant 3</span><span class="ab-rate"><b data-to="10.4">10.4%</b><i style="--w: 65%"></i></span></div>
             </div>
           </div>
           <p class="mono muted ab-key"><i></i> DRAFTED BY SWEED AI</p>
@@ -205,26 +198,49 @@
 
   <script src="script.js"></script>
   <script>
-    // A/B diagram: steps 01 → 02 → 03 while on screen; buttons jump to a step
+    // A/B diagram: one continuous loop while on screen
     (function () {
       var fig = document.querySelector(".ab"); if (!fig) return;
-      var labels = { 1: "TEST: 30% OF THE SEGMENT GETS THREE VARIANTS", 2: "SWEED AI VARIANT 2 BRINGS THE MOST ORDERS", 3: "THE WINNER GOES TO THE OTHER 70%" };
-      var rate = fig.querySelector("[data-s1]"), label = fig.querySelector(".ab-label"), btns = fig.querySelectorAll("[data-go]");
-      var step = 1, timer = null, manual = false;
-      function go(n) {
-        step = n; fig.dataset.step = n;
-        label.querySelector("b").textContent = "0" + n; label.querySelector("span").textContent = labels[n];
-        rate.textContent = n === 1 ? rate.dataset.s1 : rate.dataset.s2;
-        btns.forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.go === n)); });
+      var label = fig.querySelector(".ab-label"), rates = fig.querySelectorAll("[data-to]"), win = fig.querySelector(".v2 [data-to]");
+      var timers = [], running = false;
+      function setLabel(n, text) {
+        label.classList.add("swap");
+        setTimeout(function () { label.querySelector("b").textContent = n; label.querySelector("span").textContent = text; label.classList.remove("swap"); }, 250);
       }
-      btns.forEach(function (b) { b.addEventListener("click", function () { manual = true; clearInterval(timer); go(+b.dataset.go); }); });
-      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      function count(el, to) {
+        var t0 = performance.now();
+        (function f(now) {
+          var p = Math.min((now - t0) / 1400, 1), e = 1 - Math.pow(1 - p, 3);
+          el.textContent = (to * e).toFixed(1) + "%";
+          if (p < 1 && running) requestAnimationFrame(f);
+        })(t0);
+      }
+      function at(ms, fn) { timers.push(setTimeout(fn, ms)); }
+      function cycle() {
+        fig.classList.remove("p1", "p2", "p3", "p4", "p5", "out");
+        rates.forEach(function (r) { r.textContent = "0.0%"; });
+        setLabel("01", "TEST: 30% OF THE SEGMENT GETS THREE VARIANTS");
+        at(150, function () { fig.classList.add("p1"); });
+        at(1700, function () { fig.classList.add("p2"); });
+        at(2700, function () { fig.classList.add("p3"); rates.forEach(function (r) { count(r, +r.dataset.to); }); });
+        at(5200, function () { fig.classList.add("p4"); setLabel("02", "SWEED AI VARIANT 2 BRINGS THE MOST ORDERS"); win.textContent = "14.1%"; });
+        at(7600, function () { fig.classList.add("p5"); setLabel("03", "THE WINNER GOES TO THE OTHER 70%"); });
+        at(11200, function () { fig.classList.add("out"); });
+        at(11800, cycle);
+      }
+      function stop() { running = false; timers.forEach(clearTimeout); timers = []; }
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        fig.classList.add("p1", "p2", "p3", "p4");
+        label.querySelector("b").textContent = "02"; label.querySelector("span").textContent = "SWEED AI VARIANT 2 BRINGS THE MOST ORDERS";
+        win.textContent = "14.1%";
+        return;
+      }
       new IntersectionObserver(function (es) {
         es.forEach(function (e) {
-          clearInterval(timer);
-          if (e.isIntersecting && !manual) timer = setInterval(function () { go(step % 3 + 1); }, 3400);
+          if (e.isIntersecting && !running) { running = true; cycle(); }
+          else if (!e.isIntersecting && running) { stop(); }
         });
-      }, { threshold: 0.4 }).observe(fig);
+      }, { threshold: 0.35 }).observe(fig);
     })();
   </script>
 </body>

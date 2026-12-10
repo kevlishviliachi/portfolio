@@ -56,45 +56,90 @@
 .next:hover .ar { width: 0.84em; }
 .next:hover .ar svg { transform: none; }
 
-/* A/B test diagram (Sweed) — built in HTML so it follows light/dark */
-.ab { --ai: #9b7cf2; }
-.ab-panel {
-  background: color-mix(in srgb, var(--text) 4%, var(--bg));
-  padding: clamp(24px, 4.4vw, 64px); overflow: hidden;
-}
-.ab-label { color: var(--muted); }
+/* A/B test diagram (Sweed): one looping animation, built in HTML so it follows light/dark.
+   JS adds phase classes p1–p5 in order, then clears them and starts again. */
+.ab { --ai: #9b7cf2; --t: .6s; }
+.ab-panel { background: color-mix(in srgb, var(--text) 4%, var(--bg)); padding: clamp(24px, 4.4vw, 64px); overflow: hidden; }
+.ab-label { color: var(--muted); margin-bottom: 48px; min-height: 1.4em; transition: opacity .25s; }
 .ab-label b { color: var(--text); font-weight: 500; margin-right: 10px; }
+.ab-label.swap { opacity: 0; }
 .ab-flow { display: grid; grid-template-columns: auto minmax(40px, 90px) auto; align-items: center; justify-content: start; }
+
+/* nodes + the line that joins them */
 .ab-steps { display: flex; align-items: center; gap: 32px; position: relative; }
-.ab-steps::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--line); z-index: 0; }
+.ab-steps::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--line);
+  transform: scaleX(0); transform-origin: left; transition: transform 1.2s var(--ease) .2s;
+}
 .ab-node {
   position: relative; z-index: 1; background: var(--bg); border-radius: 14px;
   padding: 14px 22px; min-width: 150px; display: flex; flex-direction: column; gap: 6px;
+  opacity: 0; transform: translateY(10px); transition: opacity var(--t) var(--ease), transform var(--t) var(--ease);
 }
-.ab-node span, .ab-pill { font-size: 20px; letter-spacing: -0.01em; }
+.ab-node:nth-child(2) { transition-delay: .35s; }
+.ab-node:nth-child(3) { transition-delay: .7s; }
+.ab-node span, .ab-pill, .ab-rest { font-size: 20px; letter-spacing: -0.01em; }
 .ab-node small { color: var(--muted); font-size: 11.5px; }
+
+/* branches draw out of the Email node */
 .ab-branch { width: 100%; height: 240px; overflow: visible; }
-.ab-branch path { fill: none; stroke: var(--line); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
-.ab-vars { display: grid; grid-template-rows: repeat(3, 60px); row-gap: 30px; position: relative; }
-.ab-metric-label { position: absolute; top: -40px; left: calc(180px + 28px); font-size: 11.5px; }
-.ab-var { display: flex; align-items: center; gap: 28px; }
-.ab-pill {
-  width: 180px; height: 60px; border-radius: 999px; background: var(--bg);
-  display: flex; align-items: center; padding: 0 28px;
+.ab-branch path {
+  fill: none; stroke: var(--line); stroke-width: 1.2;
+  stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .8s var(--ease), opacity .5s;
 }
+
+/* variants */
+.ab-vars { display: grid; grid-template-rows: repeat(3, 60px); row-gap: 30px; position: relative; }
+.ab-metric-label { position: absolute; top: -40px; left: calc(180px + 28px); font-size: 11.5px; opacity: 0; transition: opacity .5s; }
+.ab-var { display: flex; align-items: center; gap: 28px; position: relative; transition: opacity .6s var(--ease); }
+.ab-pill {
+  width: 180px; height: 60px; border-radius: 999px; background: var(--bg); flex: none;
+  display: flex; align-items: center; padding: 0 28px;
+  opacity: 0; transform: translateX(-14px); transition: opacity .5s var(--ease), transform .5s var(--ease), box-shadow .4s var(--ease);
+}
+.ab-var.v2 .ab-pill { transition-delay: .12s; }
+.ab-var.v3 .ab-pill { transition-delay: .24s; }
 .ab-var.ai .ab-pill { background: var(--ai); color: #fff; }
-.ab-rate { width: 220px; display: flex; flex-direction: column; gap: 8px; }
-.ab-rate b { font-weight: 400; font-size: 18px; }
+.ab-rate { width: 220px; display: flex; flex-direction: column; gap: 8px; opacity: 0; transition: opacity .4s; }
+.ab-rate b { font-weight: 400; font-size: 18px; font-variant-numeric: tabular-nums; }
 .ab-rate i { display: block; height: 10px; border-radius: 99px; background: var(--line); position: relative; overflow: hidden; }
 .ab-rate i::after {
   content: ""; position: absolute; inset: 0 auto 0 0; width: 0; border-radius: inherit;
-  background: var(--muted); transition: width 1.6s var(--ease, ease) .3s;
+  background: var(--muted); transition: width 1.4s var(--ease);
 }
 .ab-var.ai .ab-rate i::after { background: var(--ai); }
-.ab.visible .ab-rate i::after { width: var(--w); }
-.ab-key { margin-top: 48px; display: flex; align-items: center; gap: 10px; }
+.ab-win { position: absolute; left: 4px; top: -22px; font-size: 11.5px; color: var(--muted); opacity: 0; transition: opacity .4s; }
+.ab-rest {
+  position: absolute; left: calc(180px + 56px); top: 0; height: 60px; padding: 0 28px; border-radius: 999px;
+  display: flex; align-items: center; white-space: nowrap; background: var(--text); color: var(--bg);
+  opacity: 0; transform: translateX(-16px); transition: opacity .6s var(--ease), transform .6s var(--ease);
+}
+.ab-rest::before { content: ""; position: absolute; right: 100%; top: 50%; width: 56px; border-top: 1px solid var(--line); }
+.ab-key { margin-top: 48px; display: flex; align-items: center; gap: 10px; opacity: 0; transition: opacity .6s; }
 .ab-key i { width: 12px; height: 12px; border-radius: 50%; background: var(--ai); }
-@media (prefers-reduced-motion: reduce) { .ab-rate i::after { transition: none; width: var(--w); } }
+
+/* p1: nodes */
+.ab.p1 .ab-node { opacity: 1; transform: none; }
+.ab.p1 .ab-steps::before { transform: scaleX(1); }
+/* p2: branches + variants */
+.ab.p2 .ab-branch path { stroke-dashoffset: 0; }
+.ab.p2 .ab-pill { opacity: 1; transform: none; }
+.ab.p2 .ab-key { opacity: 1; }
+/* p3: order rates */
+.ab.p3 .ab-rate, .ab.p3 .ab-metric-label { opacity: 1; }
+.ab.p3 .ab-rate i::after { width: var(--w); }
+/* p4: the winner */
+.ab.p4 .v1, .ab.p4 .v3 { opacity: .25; }
+.ab.p4 .b1, .ab.p4 .b3 { opacity: .3; }
+.ab.p4 .v2 .ab-pill { box-shadow: 0 0 0 3px var(--text); }
+.ab.p4 .ab-win { opacity: 1; }
+/* p5: winner goes to the rest of the segment */
+.ab.p5 .ab-rate, .ab.p5 .ab-metric-label { opacity: 0; }
+.ab.p5 .ab-rest { opacity: 1; transform: none; }
+/* fading out before the loop restarts */
+.ab .ab-panel > * { transition: opacity .5s; }
+.ab.out .ab-panel > * { opacity: 0; }
+
 @media (max-width: 1100px) {
   .ab-flow { grid-template-columns: 1fr; gap: 40px; }
   .ab-branch { display: none; }
@@ -103,41 +148,17 @@
   .ab-vars { margin-top: 24px; }
 }
 @media (max-width: 760px) {
+  .ab-label { margin-bottom: 32px; }
   .ab-node { min-width: 0; padding: 12px 16px; }
-  .ab-node span, .ab-pill { font-size: 16px; }
+  .ab-node span, .ab-pill, .ab-rest { font-size: 16px; }
   .ab-pill { width: 120px; height: 48px; padding: 0 18px; }
   .ab-vars { grid-template-rows: repeat(3, 48px); row-gap: 20px; }
   .ab-var { gap: 16px; }
   .ab-rate { width: auto; flex: 1; }
   .ab-metric-label { left: calc(120px + 16px); top: -30px; }
+  .ab-rest { left: calc(120px + 32px); height: 48px; padding: 0 18px; }
+  .ab-rest::before { width: 32px; }
 }
-
-/* A/B diagram steps */
-.ab-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 48px; }
-.ab-top .ab-label { margin: 0; }
-.ab-steps-nav { display: flex; gap: 4px; }
-.ab-steps-nav button {
-  font: inherit; letter-spacing: inherit; color: var(--muted); background: none; cursor: pointer;
-  border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px;
-}
-.ab-steps-nav button[aria-pressed="true"] { color: var(--bg); background: var(--text); border-color: var(--text); }
-.ab-var, .ab-branch path, .ab-rate, .ab-pill { transition: opacity .5s var(--ease), box-shadow .4s var(--ease); }
-.ab-var { position: relative; }
-.ab-win { position: absolute; left: 4px; top: -22px; font-size: 11.5px; color: var(--muted); opacity: 0; transition: opacity .4s; }
-.ab-rest {
-  display: none; align-items: center; height: 60px; padding: 0 28px; border-radius: 999px;
-  background: var(--text); color: var(--bg); font-size: 20px; letter-spacing: -0.01em; white-space: nowrap;
-}
-.ab[data-step="2"] .v1, .ab[data-step="2"] .v3,
-.ab[data-step="3"] .v1, .ab[data-step="3"] .v3 { opacity: .25; }
-.ab[data-step="2"] .p1, .ab[data-step="2"] .p3,
-.ab[data-step="3"] .p1, .ab[data-step="3"] .p3 { opacity: .3; }
-.ab[data-step="2"] .v2 .ab-pill, .ab[data-step="3"] .v2 .ab-pill { box-shadow: 0 0 0 3px var(--text); }
-.ab[data-step="2"] .ab-win, .ab[data-step="3"] .ab-win { opacity: 1; }
-.ab[data-step="3"] .ab-rate { display: none; }
-.ab[data-step="3"] .ab-rest { display: flex; animation: ab-in .5s var(--ease); }
-.ab[data-step="3"] .ab-metric-label { opacity: 0; }
-@keyframes ab-in { from { opacity: 0; transform: translateX(-12px); } }
 
 /* What Sweed AI does: four short tiles */
 .roles {
@@ -172,8 +193,6 @@
 
 @media (prefers-reduced-motion: reduce) { .ba-bar i { transition: none; width: calc(var(--w) * .86); } }
 @media (max-width: 760px) {
-  .ab-top { flex-direction: column; gap: 14px; margin-bottom: 32px; }
-  .ab-rest { height: 48px; font-size: 16px; padding: 0 18px; }
   .roles { grid-template-columns: 1fr 1fr; gap: 28px 16px; margin-bottom: 48px; }
   .ba.visible .ba-bar i { width: calc(var(--w) * .72); }
   .ba-bar i { height: 24px; }
