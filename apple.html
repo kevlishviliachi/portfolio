@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apple — Achi Kevlishvili</title>
+  <meta name="description" content="Apple case study by Achi Kevlishvili, Senior Product Designer: a product education framework for Apple.com and a reusable system of interactive demos.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="case.css">
+  <script>
+    (function () {
+      var t = localStorage.getItem("theme") ||
+        (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+</head>
+<body class="case-page">
+  <header class="header">
+    <span class="glyph" aria-hidden="true">⁂</span>
+    <a href="index.html" class="mono name">ACHI KEVLISHVILI</a>
+    <nav class="mono">
+      <a href="index.html#work">WORK</a>
+      <a href="index.html#about">ABOUT</a>
+      <a href="index.html#contact">CONTACT</a>
+      <button id="theme" class="mono theme-toggle" type="button" aria-label="Switch to light mode">☀ LIGHT</button>
+    </nav>
+  </header>
+
+  <main class="case">
+    <a class="back mono muted" href="index.html#work">← ALL WORK</a>
+
+    <section class="case-hero">
+      <p class="mono muted">APPLE — APPLE.COM</p>
+      <h1 class="case-title">Product pages that teach before they sell.</h1>
+      <dl class="facts mono">
+        <div><dt class="muted">ROLE</dt><dd>SENIOR PRODUCT DESIGNER</dd></div>
+        <div><dt class="muted">COMPANY</dt><dd>APPLE</dd></div>
+        <div><dt class="muted">YEARS</dt><dd>2020 – 2024</dd></div>
+        <div><dt class="muted">PROJECTS</dt><dd><a href="#education">01 PRODUCT EDUCATION</a><br><a href="#demos">02 INTERACTIVE DEMOS</a></dd></div>
+      </dl>
+    </section>
+
+    <figure class="shot reveal">
+      <video src="media/apple/education.mp4" poster="media/apple/education.jpg" autoplay muted loop playsinline preload="metadata"></video>
+      <figcaption class="mono muted">APPLE.COM PRODUCT EDUCATION — LEARN THE PRODUCT ON THE PAGE, NOT SOMEWHERE ELSE</figcaption>
+    </figure>
+
+    <ul class="results">
+      <li><span class="num">60%</span><span class="mono muted">OF VISITORS NEVER REACHED THE END OF A PRODUCT PAGE</span></li>
+      <li><span class="num">50K+</span><span class="mono muted">PIXELS — HOW LONG SOME PRODUCT PAGES HAD GROWN</span></li>
+      <li><span class="num">8</span><span class="mono muted">LINES OF BUSINESS ON ONE SHARED FRAMEWORK</span></li>
+      <li><span class="num">1→8</span><span class="mono muted">DEMOS BUILT ONCE, DEPLOYED TO EIGHT CHANNELS</span></li>
+    </ul>
+
+    <!-- 01 — Product education -->
+    <section class="chapter" id="education">
+      <header class="chapter-head">
+        <p class="mono muted">01 / PRODUCT EDUCATION</p>
+        <h2 class="sub-title">Most visitors aren't buying yet.</h2>
+        <p class="lede">Pages were designed for buyers, but most traffic was still browsing, researching or choosing. We designed for all four mindsets.</p>
+      </header>
+
+      <ul class="roles">
+        <li><span class="role-name">Browser</span><span class="mono muted">“I’M CHECKING OUT WHAT’S NEW”</span></li>
+        <li><span class="role-name">Researcher</span><span class="mono muted">“WHY IS THIS PRODUCT RIGHT FOR ME?”</span></li>
+        <li><span class="role-name">Chooser</span><span class="mono muted">“WHICH MODEL SHOULD I GET?”</span></li>
+        <li><span class="role-name">Buyer</span><span class="mono muted">“I KNOW WHAT I WANT”</span></li>
+      </ul>
+
+      <figure class="shot reveal rings" aria-label="Traffic by mindset for each line of business.">
+        <div class="ring-grid">
+        <div class="ring" style="--b:43;--r:24;--c:5">
+          <div class="ring-chart"><span class="ring-big">43%</span><small class="mono muted">BROWSING</small></div>
+          <p class="ring-name">Mac</p>
+          <p class="mono muted ring-row"><span>RESEARCHER 24%</span><span>CHOOSER 5%</span><span>BUYER 28%</span></p>
+        </div>
+        <div class="ring" style="--b:32;--r:14;--c:7">
+          <div class="ring-chart"><span class="ring-big">32%</span><small class="mono muted">BROWSING</small></div>
+          <p class="ring-name">iPhone</p>
+          <p class="mono muted ring-row"><span>RESEARCHER 14%</span><span>CHOOSER 7%</span><span>BUYER 46%</span></p>
+        </div>
+        <div class="ring" style="--b:35;--r:24;--c:11">
+          <div class="ring-chart"><span class="ring-big">35%</span><small class="mono muted">BROWSING</small></div>
+          <p class="ring-name">iPad</p>
+          <p class="mono muted ring-row"><span>RESEARCHER 24%</span><span>CHOOSER 11%</span><span>BUYER 30%</span></p>
+        </div>
+        <div class="ring" style="--b:47;--r:38;--c:0">
+          <div class="ring-chart"><span class="ring-big">47%</span><small class="mono muted">BROWSING</small></div>
+          <p class="ring-name">Vision Pro</p>
+          <p class="mono muted ring-row"><span>RESEARCHER 38%</span><span>CHOOSER 0%</span><span>BUYER 15%</span></p>
+        </div>
+        <div class="ring" style="--b:41;--r:29;--c:12">
+          <div class="ring-chart"><span class="ring-big">41%</span><small class="mono muted">BROWSING</small></div>
+          <p class="ring-name">Watch</p>
+          <p class="mono muted ring-row"><span>RESEARCHER 29%</span><span>CHOOSER 12%</span><span>BUYER 18%</span></p>
+        </div>
+        <div class="ring" style="--b:19;--r:16;--c:28">
+          <div class="ring-chart"><span class="ring-big">19%</span><small class="mono muted">BROWSING</small></div>
+          <p class="ring-name">AirPods</p>
+          <p class="mono muted ring-row"><span>RESEARCHER 16%</span><span>CHOOSER 28%</span><span>BUYER 37%</span></p>
+        </div>
+        <div class="ring" style="--b:37;--r:8;--c:33">
+          <div class="ring-chart"><span class="ring-big">37%</span><small class="mono muted">BROWSING</small></div>
+          <p class="ring-name">Apple TV</p>
+          <p class="mono muted ring-row"><span>RESEARCHER 8%</span><span>CHOOSER 33%</span><span>BUYER 22%</span></p>
+        </div>
+        <div class="ring" style="--b:37;--r:13;--c:21">
+          <div class="ring-chart"><span class="ring-big">37%</span><small class="mono muted">BROWSING</small></div>
+          <p class="ring-name">HomePod</p>
+          <p class="mono muted ring-row"><span>RESEARCHER 13%</span><span>CHOOSER 21%</span><span>BUYER 29%</span></p>
+        </div>
+        </div>
+        <figcaption class="mono muted">TRAFFIC BY MINDSET AT LAUNCH — BROWSERS LEAD IN SEVEN OF EIGHT LINES OF BUSINESS</figcaption>
+      </figure>
+
+      <figure class="shot reveal jargon">
+        <div class="jargon-panel">
+          <p class="jargon-q">“Apple can say Liquid Retina Display, but that doesn’t mean anything to me.”</p>
+          <div class="chips mono"><span>LIQUID RETINA DISPLAY</span><span>LIQUID RETINA XDR</span><span>BIONIC CHIP</span><span>M4 PRO CHIP</span><span>RAY TRACING</span><span>NEURAL ENGINE</span><span>PRIVATE CLOUD COMPUTE</span><span>SMART HDR</span><span>CENTER STAGE</span><span>PROMOTION</span><span>TRUEDEPTH</span><span>APPLE INTELLIGENCE</span><span>SPATIAL AUDIO</span><span>UNIFIED MEMORY</span><span>DYNAMIC ISLAND</span><span>CERAMIC SHIELD</span><span>SPATIAL COMPUTING</span></div>
+        </div>
+        <figcaption class="mono muted">MARKETING NAMES CAUSED FRICTION, ESPECIALLY WHEN COMPARING MODELS</figcaption>
+      </figure>
+
+      <div class="split">
+        <div>
+          <p class="mono muted">THE FRAMEWORK</p>
+          <h3 class="split-title">Understand it, try it, then weigh it.</h3>
+          <p class="split-line">Borrowed from how schools teach (Bloom’s taxonomy): every page answers three questions, in order.</p>
+        </div>
+        <ol class="layers reveal">
+          <li><span class="mono muted">03</span><b>Evaluation</b><span class="muted">What does it cost, and what are the trade-offs?</span></li>
+          <li><span class="mono muted">02</span><b>Application</b><span class="muted">Show me how it works. Let me try it.</span></li>
+          <li><span class="mono muted">01</span><b>Comprehension</b><span class="muted">What is it, and why should I care?</span></li>
+        </ol>
+      </div>
+
+      <figure class="shot reveal journey">
+        <div class="journey-panel">
+          <div class="jcol">
+            <p class="mono muted">FAMILY PAGE</p>
+            <div class="jstack">
+              <span class="jb dash">Welcome</span><span class="jb">Consider</span><span class="jb on">Select</span><span class="jb dash">Incentive</span><span class="jb">Augment</span><span class="jb dash">Index</span>
+            </div>
+            <div class="jwhy mono"><span>WHY THIS PRODUCT</span><span>WHICH MODEL</span><span>WHY APPLE</span></div>
+          </div>
+          <div class="jcol jflow">
+            <p class="mono muted">ACROSS THE SITE</p>
+            <div class="jrow">
+              <div><span class="jb dash">What’s new</span><small class="mono muted">HOME PAGE</small></div>
+              <i aria-hidden="true"></i>
+              <div><span class="jb">Consider</span><small class="mono muted">DEMO — WHY NOW?</small></div>
+              <i aria-hidden="true"></i>
+              <div><span class="jb on">Select</span><small class="mono muted">PRODUCT PAGE — IS IT WORTH IT?</small></div>
+            </div>
+            <p class="mono muted jnote">SMART PATHS LET VISITORS SKIP AHEAD WHEN THEY’RE FURTHER ALONG</p>
+          </div>
+        </div>
+        <figcaption class="mono muted">JOURNEYS STRUCTURED BY THE FRAMEWORK, DOWN THE PAGE AND ACROSS THE SITE</figcaption>
+      </figure>
+
+      <figure class="shot reveal">
+        <img src="media/apple/lineup.jpg" alt="Family pages for iPad, Apple Watch, Mac, iPhone and AirPods built on one template" loading="lazy">
+        <figcaption class="mono muted">ONE TEMPLATE, EVERY LINE OF BUSINESS</figcaption>
+      </figure>
+
+      <div class="atoms mono reveal" aria-label="Design system levels: atoms, molecules and organisms already existed; we built templates and pages.">
+        <span class="muted">ATOMS</span><span class="muted">MOLECULES</span><span class="muted">ORGANISMS</span><span class="on">TEMPLATES</span><span class="on">PAGES</span>
+      </div>
+
+      <figure class="shot reveal">
+        <img src="media/apple/templates.jpg" alt="Family page template wireframes" loading="lazy">
+        <figcaption class="mono muted">THE SYSTEM HAD ATOMS AND MOLECULES — WE ADDED TEMPLATES AND PAGES FOR A CONSISTENT APPLE.COM</figcaption>
+      </figure>
+
+      <div class="jobs mono reveal">
+        <span style="--h:262">FIND</span><span style="--h:300">CONVINCE</span><span style="--h:340">ENGAGE</span><span style="--h:16">EXPLAIN</span><span style="--h:36">CLOSE</span>
+      </div>
+      <figure class="shot reveal">
+        <img src="media/apple/needs.jpg" alt="Mobile product page sections planned as user needs blocks" loading="lazy">
+        <figcaption class="mono muted">USER NEEDS BEFORE PIXELS — EVERY BLOCK DOES ONE OF FIVE JOBS</figcaption>
+      </figure>
+
+      <div class="pair" style="--a:1fr;--b:2.6fr">
+        <figure class="shot reveal phone">
+          <video src="media/apple/mobile.mp4" poster="media/apple/mobile.jpg" autoplay muted loop playsinline preload="none"></video>
+        </figure>
+        <figure class="shot reveal">
+          <img src="media/apple/variants.jpg" alt="Product page hero switching between sizes, cases and bands" loading="lazy">
+          <figcaption class="mono muted">THE SAME STRUCTURE, SCALED ACROSS PRODUCTS AND CONTEXTS</figcaption>
+        </figure>
+      </div>
+
+      <ul class="roles three">
+        <li><span class="role-name"><i class="dot ok"></i>Recall</span><span class="mono muted">MOST PEOPLE REMEMBERED WHAT THEY READ AND FOUND WHAT THEY NEEDED</span></li>
+        <li><span class="role-name"><i class="dot ok"></i>Learning</span><span class="mono muted">NEW-TO-DEVICE VISITORS PICTURED THEIR LIFE WITH THE PRODUCT</span></li>
+        <li><span class="role-name"><i class="dot"></i>Hands-on</span><span class="mono muted">PEOPLE WANTED TO TRY FEATURES, NOT JUST READ ABOUT THEM</span></li>
+      </ul>
+      <p class="mono muted launch">TESTED WITH A THIRD-PARTY RESEARCH LAB — THE THIRD FINDING LED TO DEMOS</p>
+    </section>
+
+    <!-- 02 — Interactive demos -->
+    <section class="chapter" id="demos">
+      <header class="chapter-head">
+        <p class="mono muted">02 / INTERACTIVE DEMOS</p>
+        <h2 class="sub-title">Try it before you buy it.</h2>
+        <p class="lede">Small simulations of real use, right on the page. Built once as a system, then deployed anywhere.</p>
+      </header>
+
+      <div class="pair" style="--a:1fr;--b:1.5fr">
+        <figure class="shot reveal phone hand">
+          <video src="media/apple/hand.mp4" poster="media/apple/hand.jpg" autoplay muted loop playsinline preload="none"></video>
+        </figure>
+        <ul class="goals">
+          <li><span class="mono muted">GOALS</span></li>
+          <li>More engagement on the page</li>
+          <li>Better recall of what people learn</li>
+          <li>Shorter time to purchase</li>
+          <li>Better educational content</li>
+          <li>Teams that build once and reuse</li>
+        </ul>
+      </div>
+
+      <figure class="shot reveal demo-rule">
+        <div class="rule-panel">
+          <p class="mono muted">THE RULE</p>
+          <div class="rule-line">
+            <span class="muted">I want to</span><span class="rule-pill"><small class="mono muted">TRIGGER</small><b data-k="0">Drag</b></span>
+            <span class="muted">to change</span><span class="rule-pill"><small class="mono muted">ATTRIBUTE</small><b data-k="1">Position</b></span>
+            <span class="muted">of</span><span class="rule-pill"><small class="mono muted">CONTENT</small><b data-k="2">PNG</b></span>
+          </div>
+          <div class="rule-sets mono muted">
+            <p><span>TRIGGERS</span> TAP · SWIPE · PINCH · DRAG · HOLD · DOUBLE TAP</p>
+            <p><span>ATTRIBUTES</span> COLOR · SIZE · OPACITY · TRANSFORM · POSITION · TYPE</p>
+          </div>
+        </div>
+        <figcaption class="mono muted">EVERY DEMO IS ONE SENTENCE — TRIGGER, ATTRIBUTE, CONTENT</figcaption>
+      </figure>
+
+      <figure class="shot reveal">
+        <video src="media/apple/demos.mp4" poster="media/apple/demos.jpg" autoplay muted loop playsinline preload="none"></video>
+        <figcaption class="mono muted">DRAG A SLIDER, TAP TO PLAY, HOLD TO DRAW, TAP TO ZOOM</figcaption>
+      </figure>
+
+      <figure class="shot reveal channels">
+        <div class="ch-panel">
+          <span class="ch-core mono">DEMO</span>
+          <div class="ch-list mono">
+            <span>APPLE.COM</span><span>IN-STORE</span><span>APPLE STORE APP</span><span>MEDIA</span><span>WECHAT</span><span>TMALL</span><span>FLIPKART</span><span>LINE</span>
+          </div>
+        </div>
+        <figcaption class="mono muted">NOT TIED TO SCROLL ANYMORE — ONE DEMO, EVERY CHANNEL, WITH CLEARER ENGAGEMENT DATA</figcaption>
+      </figure>
+    </section>
+
+    <a class="next" href="wolt.html">
+      <span class="mono muted">NEXT CASE</span>
+      <span class="sub-title">Wolt <span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1 12h21"/><path d="M14 4l8 8-8 8"/></svg></span></span>
+    </a>
+  </main>
+
+  <footer class="footer mono muted">
+    <span>© <span id="year"></span> ACHI KEVLISHVILI</span>
+    <span class="glyph" aria-hidden="true">⁂</span>
+    <span>SENIOR PRODUCT DESIGNER</span>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Demo rule: cycle through real combinations while on screen
+    (function () {
+      var fig = document.querySelector(".demo-rule"); if (!fig) return;
+      var sets = [["Drag","Position","PNG"],["Tap","Control","MP4"],["Hold","Control","Lottie"],["Tap","Size","JPG"]];
+      var els = fig.querySelectorAll("[data-k]"), i = 0, t = null;
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      function next() {
+        i = (i + 1) % sets.length;
+        els.forEach(function (el, k) {
+          setTimeout(function () {
+            el.classList.add("swap");
+            setTimeout(function () { el.textContent = sets[i][k]; el.classList.remove("swap"); }, 220);
+          }, k * 140);
+        });
+      }
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) { clearInterval(t); if (e.isIntersecting) t = setInterval(next, 2600); });
+      }, { threshold: 0.4 }).observe(fig);
+    })();
+  </script>
+</body>
+</html>
