@@ -54,8 +54,13 @@ const io = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.2 });
 
-// Respect reduced-motion: keep project videos on their poster frame
-if (reduceMotion) document.querySelectorAll("video[autoplay]").forEach((v) => { v.removeAttribute("autoplay"); v.pause(); });
+// Case videos always play. If the browser blocks autoplay (e.g. Low Power Mode),
+// try again on the visitor's first tap, click or scroll.
+const vids = document.querySelectorAll("video[autoplay]");
+function playAll() { vids.forEach((v) => { v.muted = true; if (v.paused) v.play().catch(() => {}); }); }
+playAll();
+["pointerdown", "touchstart", "scroll", "keydown"].forEach((ev) =>
+  addEventListener(ev, playAll, { once: true, passive: true }));
 
 if (reduceMotion) {
   document.querySelectorAll(".reveal").forEach((el) => el.classList.add("visible"));
