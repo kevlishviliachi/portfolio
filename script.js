@@ -1,22 +1,8 @@
 // Current year in footer
 document.getElementById("year").textContent = new Date().getFullYear();
 
-// Day / night mode (choice is saved in the browser)
-const root = document.documentElement;
-const toggle = document.getElementById("theme");
-function syncToggle() {
-  const light = root.dataset.theme === "light";
-  toggle.textContent = light ? "☾ DARK" : "☀ LIGHT";
-  toggle.setAttribute("aria-label", light ? "Switch to dark mode" : "Switch to light mode");
-}
-syncToggle();
-toggle.addEventListener("click", () => {
-  document.body.classList.add("theme-anim");
-  root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
-  localStorage.setItem("theme", root.dataset.theme);
-  syncToggle();
-  setTimeout(() => document.body.classList.remove("theme-anim"), 350);
-});
+// Dark only: clear any light-mode choice saved by an older version
+localStorage.removeItem("theme");
 
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
